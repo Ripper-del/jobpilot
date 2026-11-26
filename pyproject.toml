@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobpilot"
+version = "0.1.0"
+description = "Job-search copilot: RAG over verified facts, LLM scoring, letter drafting, fact-checking, human approval."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "anthropic",
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2",
+    "psycopg[binary]>=3",
+    "pgvector",
+    "pydantic>=2",
+    "httpx",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["jobpilot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs a running PostgreSQL with the pgvector extension"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+# B008: FastAPI Depends() in defaults is the documented pattern.
+# BLE001: a broken feed and an unreachable database are handled on purpose.
+ignore = ["B008", "BLE001", "C408"]

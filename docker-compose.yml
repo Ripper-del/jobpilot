@@ -1,0 +1,39 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: jobpilot
+      POSTGRES_PASSWORD: jobpilot
+      POSTGRES_DB: jobpilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobpilot -d jobpilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 512m
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://jobpilot:jobpilot@db:5432/jobpilot
+      EMBED_PROVIDER: ${EMBED_PROVIDER:-fake}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+      EMBED_DIM: ${EMBED_DIM:-768}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      FACTS_PATH: ${FACTS_PATH:-facts.md}
+    # Private facts: see docker-compose.override.example.yml (mounting a missing file would
+    # make Docker create a directory, so the mount is not part of the default setup).
+    ports:
+      - "8000:8000"
+    mem_limit: 512m
+
+volumes:
+  pgdata:

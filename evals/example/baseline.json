@@ -1,0 +1,32 @@
+{
+  "n": 10,
+  "relevance_accuracy": 1.0,
+  "seniority_accuracy": 1.0,
+  "decision_accuracy": 1.0,
+  "auto_precision": 1.0,
+  "false_auto_rate": 0.0,
+  "unmet_terms_total": 13,
+  "unmet_recall": 1.0,
+  "false_met": 0,
+  "false_met_cases": [],
+  "decision_confusion": {
+    "auto": {
+      "auto": 5
+    },
+    "approve": {
+      "approve": 3
+    },
+    "skip": {
+      "skip": 2
+    }
+  },
+  "config": {
+    "scorer_model": "claude-haiku-5-5",
+    "min_evidence_score": 0.2,
+    "approval_unmet_threshold": 3,
+    "count_unknown_as_unmet": true,
+    "embed_provider": "ollama"
+  },
+  "facts_file": "facts.example.md",
+  "llm": "fake"
+}

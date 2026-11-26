@@ -1,0 +1,5 @@
+# Copy to docker-compose.override.yml after creating your own facts.md (copy of facts.example.md).
+services:
+  api:
+    volumes:
+      - ./facts.md:/app/facts.md:ro
